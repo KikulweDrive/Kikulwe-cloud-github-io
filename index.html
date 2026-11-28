@@ -1,117 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kikulwe Cloud v2 - Real Online Storage</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kikulwe Cloud v2 - Kikulwe Drive</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f6f9fb}
-header{background:#fff;padding:12px 15px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.logo{font-size:20px;font-weight:900} .logo span{color:#00A651}
-#search{flex:1;background:#eef2f5;border:none;padding:10px 14px;border-radius:25px;outline:none}
-.avatar{width:36px;height:36px;background:#00A651;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer}
-.wrap{max-width:900px;margin:auto;padding:14px}
-.hero{background:linear-gradient(135deg,#00A651,#007A3D);color:white;padding:18px;border-radius:16px}
-.hero h1{font-size:22px} .hero p{font-size:12px;opacity:.9;margin:6px 0 12px}
-.storage-bar{background:rgba(255,255,255,.3);height:8px;border-radius:10px;overflow:hidden}
-.storage-fill{height:100%;background:#fff3cd;width:0%;transition:.5s}
-.btn{border:none;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
-.btn-green{background:#fff3cd;color:#111} .btn-white{background:white} .btn-dark{background:#111;color:white}
-.upload-box{background:white;border:2px dashed #00A651;border-radius:16px;padding:22px;text-align:center;margin:14px 0;cursor:pointer}
-.tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto}
-.tabs button{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:white}
-.tabs button.active{background:#111;color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{background:white;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.card .icon{font-size:34px;text-align:center;height:60px;display:flex;align-items:center;justify-content:center;background:#f0f7ff;border-radius:10px}
-.card h4{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 2px}
-.card small{color:#888;font-size:11px}
-.card-actions{display:flex;gap:5px;margin-top:8px}
-.card-actions button{flex:1;padding:7px;border:none;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:white;padding:10px 18px;border-radius:25px;font-size:13px;display:none;z-index:99}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:15px}
-.modal>div{background:white;width:100%;max-width:400px;border-radius:16px;padding:20px}
-.modal input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
-#loginScreen{position:fixed;inset:0;background:#0a0805;color:white;display:flex;align-items:center;justify-content:center;z-index:200;padding:15px}
-#loginScreen>div{background:#1a2a2a;width:100%;max-width:380px;border-radius:20px;padding:22px;text-align:center;border:1px solid #fff3cd}
-#loginScreen input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a1515;color:white;margin:8px 0}
-#progress{height:6px;background:#eee;border-radius:10px;overflow:hidden;display:none;margin:10px 0}
-#progressBar{height:100%;background:#00A651;width:0%}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{background:#0f172a;color:#fff;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#020617;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px} .logo span{color:#38bdf8}
+.btn{border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn-blue{background:#0284c7;color:#fff} .btn-white{background:#fff;color:#0f172a} .btn-ghost{background:transparent;color:#fff;border:1px solid #334155}
+.hero{padding:36px 20px;text-align:center}
+.hero h1{font-size:32px;line-height:1.15} .hero h1 span{color:#38bdf8}
+.hero p{color:#cbd5e1;margin:14px 0 20px}
+.card{background:#1e293b;margin:16px;border-radius:20px;padding:18px}
+.card h3{margin-bottom:8px} .card p{color:#cbd5e1;font-size:14px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0;outline:none}
+.row{display:flex;gap:10px} .row .btn{flex:1}
+#userBar{display:none;background:#065f46;margin:16px;border-radius:14px;padding:12px;text-align:center}
+#msg{margin:10px 0;color:#fbbf24;min-height:20px;text-align:center;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:#0f172a;border-radius:14px;padding:14px;text-align:center;font-size:14px}
+footer{text-align:center;color:#94a3b8;padding:20px;font-size:12px}
 </style>
 </head>
 <body>
-
-<!-- LOGIN SCREEN -->
-<div id="loginScreen">
-<div>
-<div style="font-size:38px">☁️</div>
-<h2>Kikulwe <span style="color:#00A651">Cloud</span></h2>
-<p style="font-size:12px;opacity:.7;margin:6px 0 14px">Login to access your files anywhere 🇺🇬</p>
-<input id="email" type="email" placeholder="Email - e.g. kikulwe@gmail.com">
-<input id="password" type="password" placeholder="Password (6+ characters)">
-<button class="btn btn-green" style="width:100%;margin-top:8px" onclick="login()">Login</button>
-<button class="btn btn-white" style="width:100%;margin-top:8px" onclick="signup()">Create New Account</button>
-<button class="btn" style="width:100%;margin-top:8px;background:#2366;color:white" onclick="loginDemo()">Try Demo Without Account</button>
-<p id="loginError" style="color:#ff6b6b;font-size:12px;margin-top:10px"></p>
-<p style="font-size:11px;opacity:.5;margin-top:12px">Free 5GB • Pro 50GB UGX 5,000 • Made in Kampala</p>
-</div>
-</div>
-
 <header>
-<div class="logo">Kikulwe<span> Cloud</span> ☁️</div>
-<input id="search" placeholder="🔍 Search..." oninput="render()">
-<div class="avatar" id="avatar" onclick="logout()">K</div>
+<div class="logo">KIKULWE <span>DRIVE</span></div>
+<div id="authBtns">
+<button class="btn btn-white" onclick="showAuth('login')">Sign In</button>
+<button class="btn btn-blue" onclick="showAuth('signup')">Sign Up</button>
+</div>
+<div id="logoutWrap" style="display:none">
+<button class="btn btn-ghost" onclick="doLogout()">Log Out</button>
+</div>
 </header>
 
-<div class="wrap">
+<div id="userBar">Welcome, <b id="userEmail"></b> ✅ You are logged in to Kikulwe Drive</div>
+
 <div class="hero">
-<h1 id="welcomeText">Welcome to Kikulwe Cloud</h1>
-<p>Your files are now saved ONLINE — open on any phone.</p>
-<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span id="storageText">0 MB used of 5 GB</span><span id="fileCount">0 files</span></div>
-<div class="storage-bar"><div class="storage-fill" id="storageFill"></div></div>
-<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-<button class="btn btn-green" onclick="document.getElementById('fileInput').click()">⬆️ Upload</button>
-<button class="btn btn-white" onclick="showPlans()">💎 Upgrade</button>
-<button class="btn btn-dark" onclick="logout()">Logout</button>
+<h1>Your files.<br><span>Everywhere.</span> Fast.</h1>
+<p>Kikulwe Cloud v2 — Store, share & manage your files from Uganda to the world.</p>
+<button class="btn btn-blue" onclick="document.getElementById('authCard').scrollIntoView({behavior:'smooth'})">Get Started Free</button>
+</div>
+
+<div class="card" id="authCard">
+<h3 id="authTitle">Sign In to Kikulwe Drive</h3>
+<p id="authSub">Use your real email & password. Powered by Firebase.</p>
+<input id="email" type="email" placeholder="Email — e.g. you@gmail.com">
+<input id="password" type="password" placeholder="Password — 6+ characters">
+<div id="msg"></div>
+<div class="row">
+<button class="btn btn-blue" onclick="doLogin()">Sign In</button>
+<button class="btn btn-white" onclick="doSignup()">Create Account</button>
+</div>
+<p style="font-size:12px;color:#94a3b8;margin-top:10px;text-align:center">By continuing you agree to Kikulwe Drive terms.</p>
+</div>
+
+<div class="card">
+<h3>☁️ My Drive</h3>
+<p>Upload is demo for now. Real file storage comes in v3.</p>
+<input type="file" id="fileInput">
+<button class="btn btn-blue" style="width:100%;margin-top:10px" onclick="fakeUpload()">Upload File</button>
+<div id="uploadMsg" style="margin-top:10px;color:#4ade80;font-size:14px"></div>
+<div class="grid">
+<div class="tile">📄<br>My Files</div>
+<div class="tile">🔗<br>Shared</div>
+<div class="tile">⭐<br>Starred</div>
+<div class="tile">🗑️<br>Trash</div>
 </div>
 </div>
 
-<div class="upload-box" onclick="document.getElementById('fileInput').click()">
-<h3>📤 Tap to Upload to Cloud</h3>
-<p>Photos, Videos, PDF, Music — Saved on Firebase</p>
-<input type="file" id="fileInput" multiple hidden onchange="uploadFiles(this.files)">
-</div>
-<div id="progress"><div id="progressBar"></div></div>
-<p id="uploadStatus" style="font-size:12px;text-align:center"></p>
+<footer>Kikulwe Drive © 2026 • Made in Kampala, Uganda • kikulwedrive.github.io</footer>
 
-<div class="tabs">
-<button class="active" onclick="setFilter('all',this)">All</button>
-<button onclick="setFilter('image',this)">🖼️ Photos</button>
-<button onclick="setFilter('video',this)">🎬 Videos</button>
-<button onclick="setFilter('pdf',this)">📄 PDFs</button>
-<button onclick="setFilter('other',this)">📦 Others</button>
-</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-<div id="fileGrid" class="grid"></div>
-<div id="empty" style="text-align:center;padding:30px;color:#888">📂 No files yet. Upload your first file!</div>
-</div>
-
-<div id="toast"></div>
-
-<script>
-
-  // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAsjByAlGQ_EfenU0uWeICy8Uf23nWDUvY",
   authDomain: "kikulwe-drive.firebaseapp.com",
@@ -122,116 +88,50 @@ const firebaseConfig = {
   measurementId: "G-ZSPNSVSR9Q"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const auth = getAuth(app);
 
-// ===============================================
+window.showAuth = (mode)=>{
+  document.getElementById('authTitle').textContent = mode==='signup' ? 'Create Your Account' : 'Sign In to Kikulwe Drive';
+  document.getElementById('authCard').scrollIntoView({behavior:'smooth'});
+};
+window.doSignup = async ()=>{
+  const email=document.getElementById('email').value.trim();
+  const pass=document.getElementById('password').value;
+  const msg=document.getElementById('msg');
+  if(!email||!pass){msg.textContent='Please enter email and password.';return;}
+  msg.textContent='Creating account...';
+  try{ await createUserWithEmailAndPassword(auth,email,pass); msg.textContent='Account created! Welcome 🎉'; }
+  catch(e){ msg.textContent=e.message; }
+};
+window.doLogin = async ()=>{
+  const email=document.getElementById('email').value.trim();
+  const pass=document.getElementById('password').value;
+  const msg=document.getElementById('msg');
+  if(!email||!pass){msg.textContent='Please enter email and password.';return;}
+  msg.textContent='Signing in...';
+  try{ await signInWithEmailAndPassword(auth,email,pass); msg.textContent='Logged in! ✅'; }
+  catch(e){ msg.textContent=e.message; }
+};
+window.doLogout = async ()=>{ await signOut(auth); };
+window.fakeUpload = ()=>{
+  const f=document.getElementById('fileInput').files[0];
+  document.getElementById('uploadMsg').textContent = f ? 'Selected: '+f.name+' (Demo — real upload in v3)' : 'Please choose a file first.';
+};
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const storage = firebase.storage();
-
-let files = [];
-let currentFilter = 'all';
-let currentUser = null;
-let demoMode = false;
-
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function formatSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
-function getIcon(type,name){if(type.includes('image'))return '🖼️';if(type.includes('video'))return '🎬';if(type.includes('audio'))return '🎵';if(name.endsWith('.pdf'))return '📄';return '📦'}
-function getCat(type){if(type.includes('image'))return 'image';if(type.includes('video'))return 'video';if(type.includes('.pdf'))return 'pdf';return 'other'}
-
-// LOGIN
-async function signup(){
-  let e=document.getElementById('email').value, p=document.getElementById('password').value;
-  if(!e||p.length<6){document.getElementById('loginError').innerText='Enter email + password 6+ chars';return}
-  try{ await auth.createUserWithEmailAndPassword(e,p); toast('Account created!'); }catch(err){ document.getElementById('loginError').innerText=err.message; }
-}
-async function login(){
-  let e=document.getElementById('email').value, p=document.getElementById('password').value;
-  try{ await auth.signInWithEmailAndPassword(e,p); }catch(err){ document.getElementById('loginError').innerText=err.message; }
-}
-function loginDemo(){ demoMode=true; currentUser={email:'20macpac@gmail.com'}; document.getElementById('loginScreen').style.display='none'; document.getElementById('welcomeText').innerText='Welcome Demo User (Offline Mode)'; toast('Demo mode - files saved in browser only'); loadDemoFiles(); }
-function logout(){ if(demoMode){demoMode=false; location.reload(); return;} auth.signOut(); }
-
-auth.onAuthStateChanged(user=>{
+onAuthStateChanged(auth,(user)=>{
+  const bar=document.getElementById('userBar');
+  const authBtns=document.getElementById('authBtns');
+  const logout=document.getElementById('logoutWrap');
   if(user){
-    currentUser=user; demoMode=false;
-    document.getElementById('loginScreen').style.display='none';
-    document.getElementById('welcomeText').innerText='Welcome '+user.email;
-    document.getElementById('avatar').innerText=user.email[0].toUpperCase();
-    loadFiles();
-  } else if(!demoMode){
-    document.getElementById('loginScreen').style.display='flex';
+    bar.style.display='block';
+    document.getElementById('userEmail').textContent=user.email;
+    authBtns.style.display='none'; logout.style.display='block';
+  } else {
+    bar.style.display='none';
+    authBtns.style.display='block'; logout.style.display='none';
   }
 });
-
-// UPLOAD TO FIREBASE
-async function uploadFiles(fileList){
-  if(demoMode){ toast('Demo: Upload disabled - Login for real cloud'); return; }
-  if(!currentUser){ toast('Login first'); return; }
-  for(let file of fileList){
-    try{
-      document.getElementById('progress').style.display='block';
-      document.getElementById('uploadStatus').innerText='Uploading '+file.name+'...';
-      let path = `users/${currentUser.uid}/${Date.now()}_${file.name}`;
-      let ref = storage.ref(path);
-      let task = ref.put(file);
-      task.on('state_changed', snap=>{
-        let pct = (snap.bytesTransferred/snap.totalBytes)*100;
-        document.getElementById('progressBar').style.width=pct+'%';
-      });
-      await task;
-      let url = await ref.getDownloadURL();
-      await db.collection('files').add({uid:currentUser.uid, name:file.name, size:file.size, type:file.type, url:url, path:path, date:new Date().toLocaleDateString(), created:Date.now()});
-      toast('✅ Uploaded: '+file.name);
-    }catch(e){ toast('Error: '+e.message); }
-  }
-  document.getElementById('progress').style.display='none';
-  document.getElementById('uploadStatus').innerText='';
-  loadFiles();
-}
-
-async function loadFiles(){
-  let snap = await db.collection('files').where('uid','==',currentUser.uid).orderBy('created','desc').get();
-  files = snap.docs.map(d=>({id:d.id, ...d.data()}));
-  render();
-}
-function loadDemoFiles(){ files=JSON.parse(localStorage.getItem('kikulwe_demo')||'[]'); render(); }
-
-function render(){
-  let q=document.getElementById('search').value.toLowerCase();
-  let filtered=files.filter(f=> (currentFilter==='all'||getCat(f.type)===currentFilter) && f.name.toLowerCase().includes(q));
-  document.getElementById('empty').style.display=filtered.length?'none':'block';
-  document.getElementById('fileGrid').innerHTML=filtered.map(f=>`
-    <div class="card">
-      <div class="icon">${getIcon(f.type,f.name)}</div>
-      <h4>${f.name}</h4>
-      <small>${formatSize(f.size)} • ${f.date||''}</small>
-      <div class="card-actions">
-        <button style="background:#e8f5e9" onclick="downloadFile('${f.id}')">⬇️ Down</button>
-        <button style="background:#fff3cd" onclick="shareFile('${f.id}')">🔗 Share</button>
-        <button style="background:#ffebee;color:red" onclick="deleteFile('${f.id}')">🗑️</button>
-      </div>
-      <button onclick="window.open('${f.url||'#}','_blank')" style="width:100%;margin-top:6px;padding:6px;border:1px solid #ddd;background:#f8f8f8;border-radius:8px">👁️ Preview</button>
-    </div>`).join('');
-  let total=files.reduce((a,b)=>a+b.size,0);
-  document.getElementById('storageText').innerText=formatSize(total)+' used of 5 GB';
-  document.getElementById('fileCount').innerText=files.length+' files';
-  document.getElementById('storageFill').style.width=Math.min((total/(5*1024*1024*1024))*100,100)+'%';
-}
-function setFilter(f,btn){ currentFilter=f; document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
-function downloadFile(id){ let f=files.find(x=>x.id===id); if(f.url) window.open(f.url,'_blank'); else toast('No URL'); }
-function shareFile(id){ let f=files.find(x=>x.id===id); if(f.url){ prompt('Copy link - Share on WhatsApp:', f.url); } else toast('No link'); }
-async function deleteFile(id){
-  if(!confirm('Delete?')) return;
-  let f=files.find(x=>x.id===id);
-  if(f.path && !demoMode){ try{ await storage.ref(f.path).delete(); }catch(e){} await db.collection('files').doc(id).delete(); }
-  files=files.filter(x=>x.id!==id); render(); toast('Deleted');
-}
-function showPlans(){ alert('Kikulwe Cloud Plans:\n\nFree - 5GB - UGX 0\nPro - 50GB - UGX 5,000/mo\nBusiness - 200GB - UGX 15,000/mo\n\nPay Nakyanzi J Kamazi via MTN MoMo to 0782665272 / Airtel to 0701716619'); }
 </script>
 </body>
 </html>
